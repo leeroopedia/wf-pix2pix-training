@@ -1,0 +1,42 @@
+# Default configuration for pix2pix training
+# These values match the defaults from the original pix2pix paper.
+# Override via command-line arguments to scripts/train.py.
+
+# Model
+model: pix2pix
+netG: unet_256           # Generator architecture: unet_256 | unet_128 | resnet_9blocks | resnet_6blocks
+netD: basic              # Discriminator: basic (PatchGAN 70x70) | n_layers | pixel
+norm: batch              # Normalization: batch | instance | syncbatch | none
+init_type: normal        # Weight initialization: normal | xavier | kaiming | orthogonal
+init_gain: 0.02
+no_dropout: false        # Use dropout in generator (pix2pix uses dropout by default)
+input_nc: 3              # Input image channels
+output_nc: 3             # Output image channels
+ngf: 64                  # Generator filters
+ndf: 64                  # Discriminator filters
+
+# Dataset
+dataset_mode: aligned
+direction: AtoB          # AtoB or BtoA
+load_size: 286           # Scale images to this size
+crop_size: 256           # Then crop to this size
+preprocess: resize_and_crop
+no_flip: false           # Use horizontal flipping for augmentation
+batch_size: 1
+num_threads: 4
+
+# Training
+n_epochs: 100            # Epochs at initial learning rate
+n_epochs_decay: 100      # Epochs to linearly decay LR to zero
+lr: 0.0002               # Adam learning rate
+beta1: 0.5               # Adam momentum
+gan_mode: vanilla        # GAN loss: vanilla (BCE) | lsgan (MSE) | wgangp
+lambda_L1: 100.0         # Weight for L1 reconstruction loss
+pool_size: 0             # No image buffer for pix2pix (conditional GAN)
+lr_policy: linear        # LR schedule: linear | step | plateau | cosine
+
+# Checkpointing
+save_epoch_freq: 5       # Save checkpoint every N epochs
+save_latest_freq: 5000   # Save latest model every N iterations
+print_freq: 100          # Print losses every N iterations
+display_freq: 400        # Display images every N iterations

@@ -1,0 +1,8 @@
+torch>=2.0.0
+torchvision>=0.15.0
+numpy>=1.24.0
+Pillow>=10.0.0
+dominate>=2.8.0
+wandb>=0.16.0
+opencv-python>=4.8.0
+scikit-image>=0.21.0
